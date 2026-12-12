@@ -1,3 +1,5 @@
+export type PlanId = "free" | "plus" | "pro";
+
 export const SITE = {
   name: "Mira",
   tagline: "Someone to talk to. Support when you need it.",
@@ -9,17 +11,17 @@ export const SITE = {
 } as const;
 
 /**
- * Feature flags. Plus and Pro are fully planned but NOT activated at launch.
- * Flip a flag to true only when the feature is built, tested and reviewed.
- * (Later phases will enforce these server-side as well; this file is display config only.)
+ * Feature flags. Plus and Pro are fully built but NOT activated at launch.
+ * To switch one on, set the server environment variable FEATURE_PLUS=true (or FEATURE_PRO=true)
+ * AND set that plan's `active` column to true in the database. Both must agree, so a single
+ * mistake cannot silently grant paid features. Entitlements are always enforced on the server.
  */
-export const FEATURE_FLAGS = {
+export const FEATURE_FLAGS: Record<PlanId, boolean> = {
   free: true,
-  plus: false,
-  pro: false,
-} as const;
+  plus: process.env.FEATURE_PLUS === "true",
+  pro: process.env.FEATURE_PRO === "true",
+};
 
-export type PlanId = "free" | "plus" | "pro";
 
 export interface Plan {
   id: PlanId;
@@ -57,10 +59,10 @@ export const PLANS: Plan[] = [
     priceNote: "Pricing to be announced",
     features: [
       "Everything in Free",
-      "Expanded access to peer support",
+      "Chat with Mira on WhatsApp, automatically",
+      "Connect with verified peer supporters and mentors",
+      "Talk to Mira by voice call",
       "A defined monthly allowance of human support sessions",
-      "Browse and request eligible appointments",
-      "Audio or video calls with confirmations and reminders",
     ],
     active: FEATURE_FLAGS.plus,
   },
@@ -72,6 +74,7 @@ export const PLANS: Plan[] = [
     priceNote: "Pricing to be announced. Consultation fees are paid separately.",
     features: [
       "Everything in Plus",
+      "Referrals to partner hospitals and counselling organisations, starting with FUTA Hospital",
       "Directory of verified counsellors and psychologists",
       "Appointment booking, rescheduling and cancellation",
       "Appointment history and reminders",

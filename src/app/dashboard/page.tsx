@@ -8,6 +8,7 @@ import { Spinner } from "@/components/ui/Spinner";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { createClient } from "@/lib/supabase/server";
 import { setResearchConsent } from "./actions";
+import { WhatsAppCard } from "@/components/site/WhatsAppCard";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
@@ -31,6 +32,20 @@ async function DashboardContent() {
     .eq("id", user.id)
     .maybeSingle();
   const consent = prof?.research_consent === true;
+  const { data: wa } = await supabase
+    .from("whatsapp_links")
+    .select("status,wa_last4,opted_out_at,opted_in_at")
+    .maybeSingle();
+  const waConfigured = Boolean(
+    process.env.WHATSAPP_APP_SECRET && process.env.WHATSAPP_BUSINESS_NUMBER && process.env.WHATSAPP_ACCESS_TOKEN,
+  );
+  const waLinked =
+    wa?.status === "verified"
+      ? {
+          last4: wa.wa_last4 as string | null,
+          optedOut: Boolean(wa.opted_out_at) && (!wa.opted_in_at || wa.opted_out_at >= wa.opted_in_at),
+        }
+      : null;
 
   return (
     <>
@@ -71,6 +86,8 @@ async function DashboardContent() {
           <p className="mt-4 text-sm text-muted">Roles are separate from plans and can only be changed by an administrator.</p>
         </Card>
       </div>
+
+      <WhatsAppCard entitled={e.whatsappChat} configured={waConfigured} linked={waLinked} />
 
       <Card className="mt-4">
         <h2 className="text-xl font-bold">Help improve Mira (optional)</h2>

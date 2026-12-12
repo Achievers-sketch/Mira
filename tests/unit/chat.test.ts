@@ -18,6 +18,10 @@ const ent = (over: Partial<Entitlements> = {}): Entitlements => ({
   humanSupportSessionsPerMonth: 0,
   browseProfessionals: false,
   bookAppointments: false,
+  whatsappChat: false,
+  supportContacts: false,
+  voiceCall: false,
+  partnerOrganizations: false,
   ...over,
 });
 const alice = (over: Partial<Entitlements> = {}) => ({ id: "alice", entitlements: ent(over) });

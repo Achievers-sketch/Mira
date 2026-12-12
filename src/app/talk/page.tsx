@@ -7,6 +7,8 @@ import { isAdminClientConfigured } from "@/lib/supabase/admin";
 import { isAiConfigured } from "@/lib/ai/provider";
 import { getConversationMessages, getCrisisContacts, listConversations } from "@/lib/chat/queries";
 import { ChatPanel } from "@/components/site/ChatPanel";
+import { VoiceCall } from "@/components/site/VoiceCall";
+import { isVoiceConfigured } from "@/lib/voice/elevenlabs";
 import { Spinner } from "@/components/ui/Spinner";
 import { Alert } from "@/components/ui/Alert";
 import { cn } from "@/components/ui/cn";
@@ -28,7 +30,7 @@ export default function TalkPage({ searchParams }: { searchParams: Promise<{ c?:
 }
 
 async function TalkContent({ searchParams }: { searchParams: Promise<{ c?: string }> }) {
-  await requireUser();
+  const user = await requireUser();
   const { c } = await searchParams;
   const requested = c && UUID.test(c) ? c : null;
 
@@ -80,14 +82,17 @@ async function TalkContent({ searchParams }: { searchParams: Promise<{ c?: strin
         {conversations.length === 0 && <p className="text-sm text-muted">No conversations yet.</p>}
       </aside>
 
-      <ChatPanel
-        key={activeId ?? "new"}
-        conversationId={activeId}
-        initialMessages={history ?? []}
-        crisisContacts={contacts}
-        configured={configured}
-        supportEmail={SITE.supportEmail}
-      />
+      <div>
+        <ChatPanel
+          key={activeId ?? "new"}
+          conversationId={activeId}
+          initialMessages={history ?? []}
+          crisisContacts={contacts}
+          configured={configured}
+          supportEmail={SITE.supportEmail}
+        />
+        {user.entitlements.voiceCall && isVoiceConfigured() && <VoiceCall crisisContacts={contacts} />}
+      </div>
     </div>
   );
 }

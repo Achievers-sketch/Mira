@@ -57,4 +57,25 @@ describe("resolveEntitlements", () => {
       resolveEntitlements({ plan_id: "gold", status: "active" }, { ...pro, id: "gold" }, free, on).plan,
     ).toBe("free");
   });
+
+  it("keeps every Tier 2 and Tier 3 feature off for Free", () => {
+    const e = resolveEntitlements({ plan_id: "free", status: "active" }, free, free, on);
+    expect([e.whatsappChat, e.supportContacts, e.voiceCall, e.partnerOrganizations]).toEqual([false, false, false, false]);
+  });
+
+  it("keeps Tier 2 features off while the Plus flag is off", () => {
+    const e = resolveEntitlements({ plan_id: "plus", status: "active" }, plus, free, launch);
+    expect([e.whatsappChat, e.supportContacts, e.voiceCall]).toEqual([false, false, false]);
+  });
+
+  it("gives Plus the Tier 2 features but not partner organisations", () => {
+    const e = resolveEntitlements({ plan_id: "plus", status: "active" }, plus, free, on);
+    expect([e.whatsappChat, e.supportContacts, e.voiceCall]).toEqual([true, true, true]);
+    expect(e.partnerOrganizations).toBe(false);
+  });
+
+  it("gives Pro everything including partner organisations", () => {
+    const e = resolveEntitlements({ plan_id: "pro", status: "active" }, pro, free, on);
+    expect([e.whatsappChat, e.supportContacts, e.voiceCall, e.partnerOrganizations]).toEqual([true, true, true, true]);
+  });
 });

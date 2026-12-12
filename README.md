@@ -86,3 +86,9 @@ Variables, never in the repo.
 - `src/proxy.ts` — session refresh and optimistic redirects
 - `supabase/migrations` — database schema and Row Level Security
 - `tests` — unit tests and RLS tests
+
+
+## Tiers, WhatsApp, partners and voice
+See [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) for how Tier 2 (WhatsApp, voice, supporters) and Tier 3 (partner
+organisations such as FUTA Hospital) work and how to switch them on, and
+[docs/ELEVENLABS_AGENT_PROMPT.md](docs/ELEVENLABS_AGENT_PROMPT.md) for the voice agent.

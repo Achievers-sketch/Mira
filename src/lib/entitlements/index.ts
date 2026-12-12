@@ -9,6 +9,12 @@ export interface Entitlements {
   humanSupportSessionsPerMonth: number;
   browseProfessionals: boolean;
   bookAppointments: boolean;
+  /** Tier 2 (Plus and above) */
+  whatsappChat: boolean;
+  supportContacts: boolean;
+  voiceCall: boolean;
+  /** Tier 3 (Pro) */
+  partnerOrganizations: boolean;
 }
 
 export interface PlanRow {
@@ -30,6 +36,10 @@ const FREE: Omit<Entitlements, "planNotYetAvailable"> = {
   humanSupportSessionsPerMonth: 0,
   browseProfessionals: false,
   bookAppointments: false,
+  whatsappChat: false,
+  supportContacts: false,
+  voiceCall: false,
+  partnerOrganizations: false,
 };
 
 function isPlanId(v: string): v is PlanId {
@@ -69,5 +79,9 @@ export function resolveEntitlements(
     humanSupportSessionsPerMonth: plan.monthly_human_sessions,
     browseProfessionals: true,
     bookAppointments: plan.id === "pro" || plan.monthly_human_sessions > 0,
+    whatsappChat: true,
+    supportContacts: true,
+    voiceCall: true,
+    partnerOrganizations: plan.id === "pro",
   };
 }
