@@ -8,7 +8,7 @@ the same safety rules as text chat.
 1. Sign in at elevenlabs.io and open **Agents** (Conversational AI), then **Create agent** (blank).
 2. Paste the **system prompt** below. Pick a calm, warm voice and set the first message to:
    "Hi, I'm Mira, an AI companion. What's on your mind today?"
-3. In **Security**, turn **Enable authentication** ON (required for signed URLs) and leave overrides off.
+3. In the agent's **Security** tab, enable authentication (signed URLs, which Mira uses) and leave the hostname allowlist empty: ElevenLabs does not allow signed URLs and an allowlist together. Signed URLs last 15 minutes. Leave overrides off.
 4. Set a conversation length limit (for example 15 minutes) to control cost.
 5. Copy the **Agent ID** and create an **API key** (restrict it to Conversational AI if possible).
 6. In Vercel, add `ELEVENLABS_AGENT_ID` and `ELEVENLABS_API_KEY` (the key as a **Secret**), then redeploy.
